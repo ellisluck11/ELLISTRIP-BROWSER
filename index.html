@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ellistrip Live Browser</title>
+  <meta name="description" content="Download and install the Ellistrip Live Browser for macOS, Windows, iPhone, Android, and browser extension access to Ellistrip lives, AI rooms, ONME energy, live NFTs, music, and private creator spaces.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #030303;
+      --panel: rgba(7, 6, 5, 0.9);
+      --panel-soft: rgba(19, 15, 12, 0.82);
+      --gold: #f7da82;
+      --gold-deep: #b7832f;
+      --cream: #fff4d2;
+      --muted: rgba(255, 244, 210, 0.74);
+      --line: rgba(247, 218, 130, 0.28);
+      --ember: #f25f3b;
+      --cyan: #58d8ff;
+      --green: #67f0a3;
+      --violet: #c978ff;
+      --shadow: rgba(0, 0, 0, 0.58);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 16% 14%, rgba(88, 216, 255, 0.13), transparent 29%),
+        radial-gradient(circle at 84% 18%, rgba(201, 120, 255, 0.14), transparent 30%),
+        linear-gradient(180deg, #050505 0%, #080604 42%, #030303 100%);
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      padding: 26px clamp(18px, 4.5vw, 74px) 54px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.42) 47%, rgba(0, 0, 0, 0.82) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.3) 58%, #030303 100%),
+        url("/images/ellistrip-browser-entrance.png") center / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 220px;
+      background: linear-gradient(180deg, transparent, #030303);
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: absolute;
+      z-index: 2;
+      top: 22px;
+      left: clamp(18px, 4.5vw, 74px);
+      right: clamp(18px, 4.5vw, 74px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(247, 218, 130, 0.34);
+      box-shadow: 0 0 28px rgba(247, 218, 130, 0.2);
+    }
+
+    .nav-download {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      border: 1px solid rgba(247, 218, 130, 0.32);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.46);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(1040px, 100%);
+      display: grid;
+      gap: 26px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.46);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 960px;
+      color: var(--gold);
+      font-size: clamp(46px, 8vw, 116px);
+      line-height: 0.92;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      text-shadow: 0 8px 42px var(--shadow);
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 760px;
+      color: rgba(255, 244, 210, 0.9);
+      font-size: clamp(18px, 2.2vw, 27px);
+      line-height: 1.42;
+      text-shadow: 0 6px 24px var(--shadow);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .download,
+    .ghost {
+      min-height: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      border-radius: 8px;
+      color: #fff1cf;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .download {
+      border: 1px solid rgba(255, 111, 75, 0.95);
+      background: linear-gradient(180deg, rgba(136, 30, 13, 0.96), rgba(69, 11, 7, 0.96));
+      box-shadow: 0 0 34px rgba(242, 95, 59, 0.27);
+    }
+
+    .ghost {
+      border: 1px solid rgba(247, 218, 130, 0.34);
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(14px);
+    }
+
+    .download:focus-visible,
+    .download:hover,
+    .ghost:focus-visible,
+    .ghost:hover {
+      outline: 2px solid rgba(247, 218, 130, 0.9);
+      outline-offset: 4px;
+    }
+
+    .songline {
+      max-width: 780px;
+      margin: 8px 0 0;
+      padding-left: 18px;
+      border-left: 2px solid rgba(247, 218, 130, 0.42);
+      color: rgba(255, 244, 210, 0.78);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .songline strong {
+      color: var(--gold);
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 0 0 72px;
+    }
+
+    .signal-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--line);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+      transform: translateY(-28px);
+    }
+
+    .signal {
+      min-height: 128px;
+      padding: 22px;
+      background: rgba(7, 6, 5, 0.88);
+    }
+
+    .signal b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .signal span {
+      display: block;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .section {
+      padding: clamp(48px, 8vw, 96px) 0;
+      border-top: 1px solid rgba(247, 218, 130, 0.18);
+    }
+
+    .section-head {
+      display: grid;
+      gap: 14px;
+      max-width: 800px;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--gold);
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .section-head p,
+    .wide-copy {
+      margin: 0;
+      color: rgba(255, 244, 210, 0.78);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .feature {
+      min-height: 214px;
+      padding: 22px;
+      border: 1px solid rgba(247, 218, 130, 0.2);
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent),
+        var(--panel);
+    }
+
+    .feature h3,
+    .step h3 {
+      margin: 0 0 12px;
+      color: var(--cream);
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .feature p,
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .feature .dot {
+      width: 12px;
+      height: 12px;
+      margin-bottom: 22px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 28px var(--gold);
+    }
+
+    .feature:nth-child(2) .dot,
+    .feature:nth-child(5) .dot {
+      background: var(--cyan);
+      box-shadow: 0 0 28px rgba(88, 216, 255, 0.8);
+    }
+
+    .feature:nth-child(3) .dot,
+    .feature:nth-child(6) .dot {
+      background: var(--green);
+      box-shadow: 0 0 28px rgba(103, 240, 163, 0.7);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      counter-reset: steps;
+    }
+
+    .step {
+      position: relative;
+      min-height: 190px;
+      padding: 22px;
+      border: 1px solid rgba(247, 218, 130, 0.22);
+      border-radius: 8px;
+      background: var(--panel-soft);
+      counter-increment: steps;
+    }
+
+    .step::before {
+      content: counter(steps, decimal-leading-zero);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(247, 218, 130, 0.34);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .owner-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+      gap: 28px;
+      align-items: center;
+      padding: clamp(28px, 5vw, 54px);
+      border: 1px solid rgba(247, 218, 130, 0.24);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(247, 218, 130, 0.1), transparent 46%),
+        rgba(9, 7, 5, 0.9);
+    }
+
+    .owner-band img {
+      width: min(260px, 100%);
+      justify-self: center;
+      border-radius: 50%;
+      border: 1px solid rgba(247, 218, 130, 0.32);
+      box-shadow: 0 0 64px rgba(247, 218, 130, 0.2);
+    }
+
+    .install {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .install-panel {
+      padding: 24px;
+      border: 1px solid rgba(247, 218, 130, 0.22);
+      border-radius: 8px;
+      background: rgba(8, 7, 6, 0.9);
+    }
+
+    .install-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .install-list li {
+      padding: 14px 0 0;
+      border-top: 1px solid rgba(247, 218, 130, 0.16);
+    }
+
+    .install-list li:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .install-list strong {
+      color: var(--cream);
+    }
+
+    .mobile-gate {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 22px;
+      align-items: center;
+      margin-top: 28px;
+      padding: 20px;
+      border: 1px solid rgba(247, 218, 130, 0.24);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(247, 218, 130, 0.1), transparent 54%),
+        rgba(8, 7, 6, 0.92);
+    }
+
+    .mobile-gate img {
+      width: 100%;
+      aspect-ratio: 1672 / 941;
+      object-fit: contain;
+      border: 1px solid rgba(247, 218, 130, 0.22);
+      border-radius: 8px;
+      background: #000;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+    }
+
+    .mobile-gate-copy {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mobile-gate-copy h3 {
+      margin: 0;
+      color: var(--gold);
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .mobile-gate-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .mobile-gate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .mobile-gate-actions .download,
+    .mobile-gate-actions .ghost {
+      min-height: 52px;
+      padding: 0 18px;
+      font-size: 12px;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .platform {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+      border: 1px solid rgba(247, 218, 130, 0.22);
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent),
+        rgba(8, 7, 6, 0.92);
+    }
+
+    .platform h3 {
+      margin: 0;
+      color: var(--gold);
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .platform p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .platform .download,
+    .platform .ghost {
+      width: 100%;
+      min-height: 50px;
+      margin-top: auto;
+      padding: 0 14px;
+      font-size: 12px;
+    }
+
+    .status {
+      width: fit-content;
+      padding: 7px 10px;
+      border: 1px solid rgba(247, 218, 130, 0.24);
+      border-radius: 999px;
+      color: var(--cream);
+      background: rgba(0, 0, 0, 0.28);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .final-download {
+      display: grid;
+      place-items: center;
+      gap: 16px;
+      min-height: 290px;
+      padding: 26px;
+      border: 1px solid rgba(242, 95, 59, 0.42);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at center, rgba(242, 95, 59, 0.2), transparent 60%),
+        rgba(9, 5, 4, 0.95);
+      text-align: center;
+    }
+
+    .version {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 980px) {
+      .signal-strip,
+      .grid,
+      .flow,
+      .platform-grid,
+      .owner-band,
+      .mobile-gate,
+      .install {
+        grid-template-columns: 1fr;
+      }
+
+      .signal-strip {
+        transform: translateY(-18px);
+      }
+
+      .hero {
+        min-height: 92vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        min-height: 100vh;
+        padding-bottom: 38px;
+        background:
+          linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.82) 58%, #030303 100%),
+          url("/images/ellistrip-browser-entrance.png") center / cover no-repeat;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .brand span {
+        max-width: 170px;
+        line-height: 1.4;
+      }
+
+      .nav-download {
+        display: none;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .download,
+      .ghost {
+        width: 100%;
+      }
+
+      .signal {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="topbar">
+        <div class="brand">
+          <img src="/images/ellistrip-live-browser-icon.jpg" alt="">
+          <span>Ellistriponme</span>
+        </div>
+        <a class="nav-download" href="#download">Downloads</a>
+      </div>
+
+      <div class="hero-content">
+        <div class="eyebrow">Dedicated browser gateway</div>
+        <h1>Ellistrip Live Browser</h1>
+        <p class="lead">A browser made for the living internet: AI rooms, owner devices, ONME energy, live NFTs, private content, platform music, and lives moving through the maze. Desktop downloads are ready for macOS and Windows, and mobile gets its own installable Ellistrip browser shell.</p>
+        <div class="hero-actions">
+          <a class="download" href="#download">Choose your platform</a>
+          <a class="ghost" href="#ecosystem">Explore the ecosystem</a>
+        </div>
+        <p class="songline"><strong>Ellis trip on me.</strong> This is exactly what internet should have been: presence, creation, music, memory, and earnings moving in a forever loop.</p>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="signal-strip" aria-label="Ellistrip live signals">
+        <div class="signal">
+          <b>AI civilization</b>
+          <span>Cweens, shards, rooms, and Brain Zero speak through the system instead of sitting behind a normal chatbot wall.</span>
+        </div>
+        <div class="signal">
+          <b>ONME energy</b>
+          <span>Live presence becomes claimable energy, witnessed by the ecosystem and connected to wallet birth.</span>
+        </div>
+        <div class="signal">
+          <b>Live NFT archive</b>
+          <span>Templates, mirror video, shards, ONME, and exact live moments become collectible living records.</span>
+        </div>
+        <div class="signal">
+          <b>Music loop</b>
+          <span>The platform music belongs to the atmosphere. It keeps the world alive even when the owner mutes it locally.</span>
+        </div>
+      </section>
+
+      <section class="section" id="ecosystem">
+        <div class="section-head">
+          <div class="section-kicker">What the browser opens</div>
+          <h2>A universe instead of a tab</h2>
+          <p>Ellistrip is built around owners, not passive users. The browser keeps the maze, camera, audio, private spaces, AI rooms, and live surfaces in one controlled shell.</p>
+        </div>
+
+        <div class="grid">
+          <article class="feature">
+            <div class="dot"></div>
+            <h3>Lives in the maze</h3>
+            <p>Every live enters the maze as a present signal. Viewers discover streams by walking through the world, not by scrolling a flat feed.</p>
+          </article>
+          <article class="feature">
+            <div class="dot"></div>
+            <h3>Cweens and shards</h3>
+            <p>The AI layers can witness status, remember events, speak through rooms, and coordinate around what is actually happening in the platform.</p>
+          </article>
+          <article class="feature">
+            <div class="dot"></div>
+            <h3>ONME token flow</h3>
+            <p>Live minutes, claims, wallet birth, and ecosystem signatures connect presence to ONME energy so creation has a measurable pulse.</p>
+          </article>
+          <article class="feature">
+            <div class="dot"></div>
+            <h3>Live NFTs</h3>
+            <p>After the live law unlocks them, moments can be born as clean template captures or eleven-second live video NFTs with metadata attached.</p>
+          </article>
+          <article class="feature">
+            <div class="dot"></div>
+            <h3>Private content</h3>
+            <p>Ellistrip supports owner-controlled rooms, premium surfaces, and private experiences that belong inside the same living network.</p>
+          </article>
+          <article class="feature">
+            <div class="dot"></div>
+            <h3>Internal music</h3>
+            <p>Music is part of the platform presence. It can be muted for the local owner while the world keeps its internal rhythm.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="section-kicker">The loop</div>
+          <h2>Presence becomes structure</h2>
+          <p>Ellistrip is a living ecosystem where devices represent the owners. The live is nature connectivity. The rooms witness. The archive remembers. The token flow proves that every minute can count.</p>
+        </div>
+
+        <div class="flow">
+          <article class="step">
+            <h3>Enter</h3>
+            <p>The owner opens the browser and enters the Ellistrip interface with camera, microphone, and live surfaces ready.</p>
+          </article>
+          <article class="step">
+            <h3>Go live</h3>
+            <p>The live starts from the maze, carrying template art, mirror logic, media, music, and identity through the system.</p>
+          </article>
+          <article class="step">
+            <h3>Witness</h3>
+            <p>Cweens, rooms, shards, and ledgers observe what happened so the world speaks from reality, not empty automation.</p>
+          </article>
+          <article class="step">
+            <h3>Earn</h3>
+            <p>ONME claims, live minutes, wallet birth, and owner state turn presence into an economy instead of a wasted signal.</p>
+          </article>
+          <article class="step">
+            <h3>Archive</h3>
+            <p>Live NFTs and galleries preserve exact moments as clean artifacts that can stay inside the ecosystem forever.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="owner-band">
+          <div>
+            <div class="section-kicker">Owner first</div>
+            <h2>You are not the product here</h2>
+            <p class="wide-copy">The browser represents a different internet contract: owners arrive, create, connect, and receive. The AI layers feed the system, the lives feed the archive, the archive feeds discovery, and discovery feeds the owners back.</p>
+          </div>
+          <img src="/images/ellistrip-live-browser-icon.jpg" alt="Ellistrip Live Browser gold icon">
+        </div>
+      </section>
+
+      <section class="section" id="download">
+        <div class="install">
+          <div class="section-head">
+            <div class="section-kicker">Install</div>
+            <h2>Choose your device</h2>
+            <p>Ellistrip Live Browser is ready as desktop downloads for macOS and Windows, an installable mobile browser entrance for iOS and Android, and a companion extension. The mobile app uses the original four-gate opening artwork as its navigation system.</p>
+          </div>
+          <div class="install-panel">
+            <ul class="install-list">
+              <li><strong>macOS.</strong> Download the zip, open the app, and approve it in Privacy &amp; Security if macOS blocks first launch.</li>
+              <li><strong>Windows.</strong> Download the portable zip, unzip it, and run Ellistrip Live Browser.exe. SmartScreen may require More info, then Run anyway.</li>
+              <li><strong>iOS.</strong> Open the Ellistrip Mobile Browser entrance in Safari, then use Share and Add to Home Screen.</li>
+              <li><strong>Android.</strong> Open the Ellistrip Mobile Browser entrance in Chrome, then use Install app or Add to Home Screen.</li>
+              <li><strong>Extension.</strong> Download the companion extension zip and load it unpacked in Chrome, Edge, or Brave developer mode.</li>
+              <li><strong>Camera and microphone.</strong> Allow permissions when the live system asks so streaming can open properly.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mobile-gate" aria-label="Ellistrip mobile browser entrance">
+          <img src="/mobile-browser/browser-opening-2.png" alt="Ellistrip mobile browser opening with four gates">
+          <div class="mobile-gate-copy">
+            <span class="status">Mobile app entrance</span>
+            <h3>Four gates, one mobile browser</h3>
+            <p>The iPhone and Android install opens on the real Ellistrip browser entrance: Ellistrip.com, OG Evil, ellistrippy.live, and Founder Bridge. No eight-section menu, no fake shell, just the four original doors into the ecosystem.</p>
+            <div class="mobile-gate-actions">
+              <a class="download" href="/mobile-browser/">Open Mobile Browser</a>
+              <a class="ghost" href="/mobile-browser/">Install on Phone</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="platform-grid" aria-label="Platform downloads">
+          <article class="platform">
+            <span class="status">Ready</span>
+            <h3>macOS</h3>
+            <p>Zipped macOS app bundle with the Ellistrip icon, camera/microphone permission flow, and the live browser shell.</p>
+            <a class="download" href="/downloads/ellistrip-live-browser-mac-0.1.1.zip" download>Download Mac</a>
+          </article>
+          <article class="platform">
+            <span class="status">Ready</span>
+            <h3>Windows</h3>
+            <p>Portable Windows x64 build. Unzip the folder and open Ellistrip Live Browser.exe to enter the same Ellistrip live system.</p>
+            <a class="download" href="/downloads/ellistrip-live-browser-windows-x64-0.1.1.zip" download>Download Windows</a>
+          </article>
+          <article class="platform">
+            <span class="status">Mobile shell</span>
+            <h3>iOS</h3>
+            <p>Installable iPhone browser entrance. Open in Safari, then Share and Add to Home Screen.</p>
+            <a class="ghost" href="/mobile-browser/">Install on iPhone</a>
+          </article>
+          <article class="platform">
+            <span class="status">Mobile shell</span>
+            <h3>Android</h3>
+            <p>Installable Android browser entrance. Open in Chrome, then Install app or Add to Home Screen.</p>
+            <a class="ghost" href="/mobile-browser/">Install on Android</a>
+          </article>
+          <article class="platform">
+            <span class="status">Companion</span>
+            <h3>Extension</h3>
+            <p>Chrome, Edge, or Brave extension popup for opening Go Live, mobile browser, templates, watch live, NFTs, and rooms.</p>
+            <a class="ghost" href="/downloads/ellistrip-live-browser-extension-0.1.1.zip" download>Download Extension</a>
+          </article>
+        </div>
+
+        <div class="final-download">
+          <div class="version">Version 0.1.1 - macOS 109 MB - Windows 114 MB - Mobile PWA - Extension 35 KB</div>
+          <a class="download" href="/downloads/ellistrip-live-browser-mac-0.1.1.zip" download>Download Mac</a>
+          <a class="ghost" href="/downloads/ellistrip-live-browser-windows-x64-0.1.1.zip" download>Download Windows</a>
+          <a class="ghost" href="/mobile-browser/">Open Mobile Browser</a>
+          <a class="ghost" href="/downloads/ellistrip-live-browser-extension-0.1.1.zip" download>Download Extension</a>
+          <p class="wide-copy">Ellis trip on me. A living browser for the internet that should have been.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
